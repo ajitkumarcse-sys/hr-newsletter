@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY DVC - MY VOICE | HR Newsletter March 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6f3fa0;
+            --primary-dark: #2d1155;
+            --primary-deeper: #1a0533;
+            --primary-light: #9b6cc4;
+            --accent: #ff1493;
+            --accent-light: #ff69b4;
+            --accent-glow: rgba(255, 20, 147, 0.3);
+            --teal: #4dd0e1;
+            --teal-dark: #00acc1;
+            --gold: #f4c542;
+            --gold-light: #fff3cd;
+            --bg: #fafafa;
+            --bg-warm: #fefcf8;
+            --text-dark: #1a1a2e;
+            --text-body: #3d3d5c;
+            --text-muted: #6b7280;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+            --shadow-md: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 40px rgba(0,0,0,0.1);
+            --radius: 16px;
+            --radius-lg: 24px;
+            --max-w: 1200px;
+            --nav-h: 64px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            line-height: 1.7;
+            color: var(--text-body);
+            background: var(--bg);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── NAV ── */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(26, 5, 51, 0.92);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            height: var(--nav-h);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            transform: translateY(-100%);
+        }
+        .nav.visible { transform: translateY(0); box-shadow: 0 2px 30px rgba(0,0,0,0.3); }
+        .nav-inner {
+            max-width: var(--max-w); margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            height: 100%; padding: 0 24px;
+        }
+        .nav-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px; font-weight: 700; color: white;
+            text-decoration: none;
+        }
+        .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+        .nav-links a {
+            color: rgba(255,255,255,0.7); text-decoration: none;
+            font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 500;
+            padding: 8px 14px; border-radius: 8px; transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .nav-links a:hover { color: white; background: rgba(255,255,255,0.1); }
+        .nav-links a.active { color: white; background: var(--accent); }
+        .hamburger {
+            display: none; background: none; border: none; color: white;
+            font-size: 24px; cursor: pointer; padding: 8px;
+        }
+        .progress-bar {
+            position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+            background: linear-gradient(90deg, var(--accent), var(--teal), var(--gold));
+            z-index: 101; transition: width 0.15s linear, top 0.35s ease;
+        }
+        .nav.visible ~ .progress-bar { top: var(--nav-h); }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, #1a0533 0%, #2d1155 30%, #6f3fa0 60%, #4a2966 100%);
+            position: relative; overflow: hidden; text-align: center; padding: 60px 24px;
+        }
+        .hero::before, .hero::after {
+            content: ''; position: absolute; border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero::before {
+            width: 600px; height: 600px; top: -200px; left: -200px;
+            background: radial-gradient(circle, rgba(255,20,147,0.15), transparent 70%);
+            animation: heroFloat 10s ease-in-out infinite;
+        }
+        .hero::after {
+            width: 500px; height: 500px; bottom: -150px; right: -150px;
+            background: radial-gradient(circle, rgba(77,208,225,0.12), transparent 70%);
+            animation: heroFloat 12s ease-in-out infinite reverse;
+        }
+        @keyframes heroFloat {
+            0%, 100% { transform: translate(0,0) scale(1); }
+            50% { transform: translate(30px,-30px) scale(1.05); }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        .hero-content { position: relative; z-index: 2; max-width: 700px; }
+        .hero-badge {
+            display: inline-block;
+            font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 600;
+            letter-spacing: 4px; text-transform: uppercase; color: rgba(255,255,255,0.6);
+            margin-bottom: 24px;
+        }
+        .hero-title {
+            font-family: 'Playfair Display', serif; font-size: clamp(36px, 6vw, 64px);
+            font-weight: 900; line-height: 1.1; margin-bottom: 12px;
+            background: linear-gradient(135deg, #ff1493, #ff69b4, #ff1493, #ffb3d9);
+            background-size: 200% auto;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; animation: shimmer 4s linear infinite;
+        }
+        .hero-subtitle {
+            font-family: 'Poppins', sans-serif; font-size: clamp(18px, 3vw, 28px);
+            font-weight: 300; color: rgba(179,102,204,0.9);
+            letter-spacing: 6px; text-transform: uppercase; margin-bottom: 16px;
+        }
+        .hero-date {
+            font-family: 'Poppins', sans-serif; font-size: clamp(24px, 4vw, 40px);
+            font-weight: 800; letter-spacing: 3px;
+            background: linear-gradient(135deg, var(--teal), #80deea);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; margin-bottom: 24px;
+        }
+        .hero-tagline {
+            font-family: 'Playfair Display', serif; font-size: 20px;
+            color: rgba(255,255,255,0.85); font-style: italic; margin: 4px 0;
+        }
+        .hero-meta {
+            margin-top: 40px; display: inline-block;
+            background: rgba(255,255,255,0.06); backdrop-filter: blur(10px);
+            border-radius: var(--radius); padding: 24px 36px;
+            border: 1px solid rgba(255,255,255,0.1); text-align: center;
+            color: rgba(255,255,255,0.8); font-size: 14px; line-height: 1.8;
+        }
+        .hero-meta-label {
+            font-family: 'Poppins', sans-serif; font-weight: 600;
+            color: var(--accent-light); text-transform: uppercase;
+            letter-spacing: 2px; font-size: 11px;
+        }
+        .hero-scroll {
+            position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+            z-index: 2; color: rgba(255,255,255,0.5); font-size: 28px;
+            animation: bounce 2s infinite; cursor: pointer;
+            background: none; border: none;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* ── SECTION LAYOUT ── */
+        .section { padding: 80px 24px; }
+        .section:nth-child(even) { background: white; }
+        .section:nth-child(odd) { background: var(--bg); }
+        .section-inner { max-width: var(--max-w); margin: 0 auto; }
+
+        .section-badge {
+            display: inline-block; font-family: 'Poppins', sans-serif;
+            font-size: 12px; font-weight: 700; letter-spacing: 3px;
+            text-transform: uppercase; color: var(--accent);
+            background: rgba(255,20,147,0.08); padding: 6px 16px;
+            border-radius: 20px; margin-bottom: 16px;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 42px); font-weight: 900;
+            color: var(--text-dark); margin-bottom: 40px; line-height: 1.2;
+        }
+        .section-title span { color: var(--accent); }
+
+        /* ── CARDS ── */
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; }
+        .card {
+            background: white; border-radius: var(--radius); overflow: hidden;
+            box-shadow: var(--shadow-sm); transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+        .card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+        .card-body { padding: 28px; }
+        .card-icon { font-size: 28px; margin-bottom: 12px; }
+        .card-title {
+            font-family: 'Poppins', sans-serif; font-size: 18px; font-weight: 700;
+            color: var(--text-dark); margin-bottom: 12px;
+        }
+        .card-text { font-size: 15px; line-height: 1.8; color: var(--text-body); }
+        .card-author {
+            font-size: 13px; color: var(--text-muted); margin-top: 16px;
+            font-style: italic;
+        }
+
+        /* ── IMAGE GRID ── */
+        .img-grid { display: grid; gap: 16px; margin: 24px 0; }
+        .img-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+        .img-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+        .img-grid img {
+            width: 100%; height: 280px; object-fit: cover;
+            border-radius: var(--radius); transition: transform 0.3s;
+        }
+        .img-grid img:hover { transform: scale(1.02); }
+        .img-single { margin: 24px 0; }
+        .img-single img {
+            width: 100%; border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ── FEATURE BLOCK (alternating text+image) ── */
+        .feature {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+            align-items: center; margin-bottom: 64px;
+        }
+        .feature.reverse { direction: rtl; }
+        .feature.reverse > * { direction: ltr; }
+        .feature-text h3 {
+            font-family: 'Playfair Display', serif; font-size: 24px;
+            font-weight: 700; color: var(--text-dark); margin-bottom: 16px;
+            position: relative; padding-bottom: 12px;
+        }
+        .feature-text h3::after {
+            content: ''; position: absolute; bottom: 0; left: 0;
+            width: 50px; height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            border-radius: 3px;
+        }
+        .feature-text p { font-size: 15px; line-height: 1.9; }
+        .feature-img img {
+            width: 100%; border-radius: var(--radius); box-shadow: var(--shadow-md);
+        }
+
+        /* ── HIGHLIGHT BOX ── */
+        .highlight-box {
+            background: linear-gradient(135deg, #fef0f5, #fff5f8);
+            border-left: 4px solid var(--accent);
+            padding: 24px 28px; border-radius: 0 var(--radius) var(--radius) 0;
+            margin: 20px 0;
+        }
+        .highlight-box strong { color: var(--accent); }
+
+        /* ── HINDI/POETRY ── */
+        .poem-card {
+            background: linear-gradient(135deg, #f8f4ff, #f5f0fa);
+            border-radius: var(--radius); padding: 40px;
+            text-align: center; border: 1px solid rgba(111,63,160,0.08);
+            box-shadow: var(--shadow-sm); margin: 24px 0;
+        }
+        .poem-card .hindi {
+            font-size: 17px; line-height: 2.4; color: var(--text-dark);
+            font-style: italic;
+        }
+        .poem-card .author {
+            margin-top: 20px; font-size: 13px; color: var(--text-muted);
+        }
+
+        /* ── QUIZ ── */
+        .quiz-section {
+            background: linear-gradient(135deg, var(--primary-deeper), var(--primary-dark));
+            padding: 80px 24px; color: white;
+        }
+        .quiz-inner { max-width: var(--max-w); margin: 0 auto; }
+        .quiz-header {
+            text-align: center; margin-bottom: 48px;
+        }
+        .quiz-header h2 {
+            font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 42px);
+            font-weight: 900; color: white;
+        }
+        .quiz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+        .quiz-q {
+            background: rgba(255,255,255,0.08); border-radius: 12px;
+            padding: 20px 24px; border-left: 4px solid var(--teal);
+            backdrop-filter: blur(4px); transition: all 0.3s;
+        }
+        .quiz-q:hover {
+            background: rgba(255,255,255,0.12); border-left-color: var(--accent);
+            transform: translateX(4px);
+        }
+        .quiz-q strong { color: white; font-size: 15px; }
+        .quiz-note {
+            background: rgba(244,197,66,0.15); border-left: 4px solid var(--gold);
+            padding: 20px 24px; border-radius: 0 12px 12px 0;
+            margin: 32px 0; font-style: italic; color: rgba(255,255,255,0.9);
+        }
+        .quiz-contact {
+            text-align: center; margin-top: 32px; padding: 24px;
+            background: rgba(255,255,255,0.06); border-radius: var(--radius);
+            color: rgba(255,255,255,0.8); font-size: 14px; line-height: 1.8;
+        }
+        .quiz-contact a { color: var(--accent-light); font-weight: 700; }
+
+        /* ── WINNERS ── */
+        .winners {
+            text-align: center; margin-top: 48px;
+        }
+        .winners h3 {
+            font-family: 'Playfair Display', serif; font-size: 24px;
+            color: var(--gold); margin-bottom: 24px;
+        }
+        .winner-cards { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .winner-card {
+            background: rgba(255,255,255,0.1); backdrop-filter: blur(8px);
+            border-radius: var(--radius); padding: 24px 28px; width: 220px;
+            border: 1px solid rgba(255,255,255,0.1); transition: all 0.3s;
+        }
+        .winner-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 30px rgba(255,20,147,0.2);
+            background: rgba(255,255,255,0.15);
+        }
+        .winner-card .name {
+            font-family: 'Poppins', sans-serif; font-weight: 700;
+            color: white; font-size: 15px; margin-bottom: 6px;
+        }
+        .winner-card .role { font-size: 12px; color: rgba(255,255,255,0.6); }
+
+        /* ── CTA / NOTE ── */
+        .cta-section {
+            background: linear-gradient(135deg, var(--accent-light), var(--accent), #c2185b);
+            padding: 80px 24px; position: relative; overflow: hidden;
+        }
+        .cta-section::before {
+            content: ''; position: absolute; top: -80px; right: -80px;
+            width: 300px; height: 300px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1), transparent 70%);
+        }
+        .cta-inner {
+            max-width: 800px; margin: 0 auto; position: relative; z-index: 2;
+        }
+        .cta-inner h2 {
+            font-family: 'Playfair Display', serif; font-size: 32px;
+            color: white; margin-bottom: 24px;
+        }
+        .cta-box {
+            background: rgba(255,255,255,0.95); border-radius: var(--radius-lg);
+            padding: 36px; box-shadow: var(--shadow-lg);
+        }
+        .cta-box p { font-size: 15px; line-height: 1.9; color: var(--text-body); margin: 12px 0; }
+        .cta-box strong { color: var(--accent); }
+        .cta-box a { color: var(--accent); font-weight: 700; }
+        .contrib-list {
+            background: linear-gradient(135deg, #f8f4ff, #f5f0fa);
+            padding: 20px 24px; border-radius: 12px; margin: 16px 0;
+            border: 1px solid rgba(111,63,160,0.1);
+        }
+        .contrib-list li {
+            margin: 8px 0; padding-left: 8px; font-size: 14px; color: var(--text-body);
+            list-style: none; position: relative;
+        }
+        .contrib-list li::before {
+            content: '\25C6'; color: var(--accent); margin-right: 10px; font-size: 8px;
+            vertical-align: middle;
+        }
+
+        /* ── FOOTER ── */
+        .footer {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--primary-dark));
+            padding: 48px 24px 32px; text-align: center; position: relative;
+        }
+        .footer::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--teal), var(--gold), var(--accent));
+            background-size: 200% auto; animation: shimmer 3s linear infinite;
+        }
+        .footer-brand {
+            font-family: 'Playfair Display', serif; font-size: 24px;
+            font-weight: 700; color: white; margin-bottom: 8px;
+        }
+        .footer-sub { color: rgba(255,255,255,0.6); font-size: 14px; margin-bottom: 24px; }
+        .footer-links { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-bottom: 24px; }
+        .footer-links a {
+            color: rgba(255,255,255,0.7); text-decoration: none; font-size: 13px;
+            font-family: 'Poppins', sans-serif; transition: color 0.2s;
+        }
+        .footer-links a:hover { color: white; }
+        .footer-disclaimer {
+            font-size: 12px; color: rgba(255,255,255,0.4);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px; margin-top: 8px;
+        }
+
+        /* ── SCROLL TO TOP ── */
+        .scroll-top {
+            position: fixed; bottom: 32px; right: 32px; z-index: 99;
+            width: 48px; height: 48px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            color: white; border: none; font-size: 20px; cursor: pointer;
+            opacity: 0; transform: translateY(20px); transition: all 0.3s;
+            box-shadow: 0 4px 20px rgba(255,20,147,0.4);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .scroll-top.visible { opacity: 1; transform: translateY(0); }
+        .scroll-top:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(255,20,147,0.5); }
+
+        /* ── FADE IN ── */
+        .fade-in {
+            opacity: 0; transform: translateY(30px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            .feature { grid-template-columns: 1fr; gap: 24px; }
+            .feature.reverse { direction: ltr; }
+            .img-grid.cols-3 { grid-template-columns: repeat(2, 1fr); }
+            .card-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-links.open {
+                display: flex; flex-direction: column;
+                position: absolute; top: var(--nav-h); left: 0; right: 0;
+                background: rgba(26,5,51,0.98); padding: 16px;
+                box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+            }
+            .hamburger { display: block; }
+            .section { padding: 48px 20px; }
+            .img-grid.cols-2, .img-grid.cols-3 { grid-template-columns: 1fr; }
+            .img-grid img { height: 220px; }
+        }
+
+        /* ── SCROLLBAR ── */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f5f0fa; }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--primary-light), var(--accent));
+            border-radius: 4px;
+        }
+        ::selection { background: var(--accent-light); color: white; }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+    <div class="nav-inner">
+        <a href="#" class="nav-brand">MY DVC - MY VOICE</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">&#9776;</button>
+        <div class="nav-links" id="navLinks">
+            <a href="#hr-insight">HR Insight</a>
+            <a href="#employee-corner">Employee Corner</a>
+            <a href="#training">Training</a>
+            <a href="#celebrations">Celebrations</a>
+            <a href="#womens-day">Women's Day</a>
+            <a href="#csr">CSR</a>
+            <a href="#health">Health</a>
+            <a href="#quiz">Quiz</a>
+        </div>
+    </div>
+</nav>
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- HERO -->
+<header class="hero" id="hero">
+    <div class="hero-content">
+        <div class="hero-badge">Damodar Valley Corporation</div>
+        <h1 class="hero-title">MY DVC - MY VOICE</h1>
+        <p class="hero-subtitle">HR Newsletter</p>
+        <div class="hero-date">MARCH 2026</div>
+        <p class="hero-tagline">&#9792; March 8 &mdash; Give to Gain</p>
+        <p class="hero-tagline">International Women's Day</p>
+        <div class="hero-meta">
+            <div style="margin-bottom: 12px;">
+                <span class="hero-meta-label">Patrons</span><br>
+                Shri S. Suresh Kumar IAS &bull; Chairman &amp; Member Secretary<br>
+                Shri DV Rajan, ED (HR)
+            </div>
+            <div>
+                <span class="hero-meta-label">Editors</span><br>
+                Abhijit Sen &nbsp;|&nbsp; Rashi Agarwal &nbsp;|&nbsp; Ajit Kumar
+            </div>
+        </div>
+    </div>
+    <button class="hero-scroll" onclick="document.getElementById('hr-insight').scrollIntoView({behavior:'smooth'})">&#8595;</button>
+</header>
+
+<!-- HR INSIGHT -->
+<section class="section" id="hr-insight">
+    <div class="section-inner fade-in">
+        <span class="section-badge">HR Insight</span>
+        <h2 class="section-title">Powering Progress, <span>Empowering People</span></h2>
+        <p style="font-size:16px; margin-bottom:32px;">
+            <strong>Welcome to the March 2026 edition of MY DVC - MY VOICE.</strong> As we close the financial year, this issue celebrates the dynamic growth, resilience, and community spirit of the DVC family.
+        </p>
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-body">
+                    <div class="card-icon">&#128202;</div>
+                    <div class="card-title">Championing Inclusion &amp; Integrity</div>
+                    <p class="card-text">This month, we proudly celebrated International Women's Day across our stations under the theme "Give to Gain," focusing on health, empowerment, and maintaining a secure workplace through POSH awareness. Our commitment to a zero-harm and ethical environment took center stage with the 55th National Safety Month activities and the widespread rollout of ISO Anti-Bribery Management System (ABMS) training.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <div class="card-icon">&#127758;</div>
+                    <div class="card-title">Impact Beyond the Gates</div>
+                    <p class="card-text">Our CSR teams continue to actively transform lives at the grassroots level. Recent initiatives range from educational support and empowering rural women through mushroom farming, to organizing vital health camps and providing Olympic-grade equipment to a local athletic champion.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <div class="card-icon">&#127942;</div>
+                    <div class="card-title">Celebrating Shared Milestones</div>
+                    <p class="card-text">We also pause to applaud our collective achievements: RTPS celebrating its 11th Raising Day, the exceptional sportsmanship at the 42nd All Valley Badminton Tournament, and the successful Rajbhasha Hindi workshop at DSTPS.</p>
+                </div>
+            </div>
+        </div>
+        <div class="highlight-box" style="margin-top:32px;">
+            <strong>Explore the HR Strategy Map</strong>, enjoy the creative Employee Corner, and test your knowledge in this month's <strong>Women's Empowerment Quiz</strong>. Your dedication is the true power behind DVC!
+        </div>
+
+        <!-- HR Strategy Map -->
+        <div style="margin-top:56px;" class="fade-in">
+            <h3 style="font-family:'Playfair Display',serif; font-size:24px; font-weight:700; color:var(--text-dark); margin-bottom:16px;">HR Strategy Map: An Infographic Model</h3>
+            <p class="card-text" style="margin-bottom:12px;">A strategy map is a visual representation used to outline the key strategic objectives pursued by an organization. It illustrates how value is created by linking objectives through cause-and-effect relationships across the four perspectives of the Balanced Scorecard: financial, customer, internal processes, and learning and growth.</p>
+            <p class="card-text" style="margin-bottom:20px;">Figure 1 presents a sample HR strategy map framework aimed at achieving higher productivity, gaining competitive advantage, and enhancing the reliability of HR data through effective use of HR analytics.</p>
+            <div class="img-single"><img src="images/img_01.png" alt="HR Strategy Map"></div>
+            <p class="card-text" style="margin-top:16px;">This strategy map highlights key drivers and enablers at each perspective of the Balanced Scorecard approach. All drivers connect to the next perspective to enforce strategic objectives.</p>
+            <p class="card-author">- Dr. Binay Tudu, Manager (HR), MTPS</p>
+        </div>
+    </div>
+</section>
+
+<!-- EMPLOYEE CORNER -->
+<section class="section" id="employee-corner">
+    <div class="section-inner fade-in">
+        <span class="section-badge">Employee Corner</span>
+        <h2 class="section-title">Voices of <span>DVC</span></h2>
+
+        <div class="card-grid">
+            <div class="card">
+                <div class="img-single" style="margin:0;"><img src="images/img_02.jpg" alt="Working Women poem" style="border-radius: var(--radius) var(--radius) 0 0; height: 250px; object-fit: cover;"></div>
+                <div class="card-body">
+                    <div class="card-title" style="font-family:'Playfair Display',serif;">&#2325;&#2366;&#2350;&#2325;&#2366;&#2332;&#2368; &#2344;&#2366;&#2352;&#2368; (Working Women)</div>
+                    <div class="poem-card" style="margin:0; background:transparent; border:none; box-shadow:none; padding:16px 0;">
+                        <div class="hindi">
+                            &#2360;&#2369;&#2348;&#2361; &#2332;&#2354;&#2381;&#2342;&#2368; &#2313;&#2336;&#2325;&#2352; &#2328;&#2352; &#2360;&#2306;&#2349;&#2366;&#2354;&#2340;&#2368;,<br>
+                            &#2347;&#2367;&#2352; &#2321;&#2347;&#2367;&#2360; &#2325;&#2368; &#2352;&#2366;&#2361; &#2346;&#2325;&#2337;&#2364;&#2340;&#2368; &#2361;&#2376;&#2404;<br>
+                            &#2328;&#2352; &#2324;&#2352; &#2325;&#2366;&#2350; &#2325;&#2375; &#2348;&#2368;&#2330; &#2350;&#2375;&#2306; &#2348;&#2361;,<br>
+                            &#2361;&#2352; &#2332;&#2367;&#2350;&#2381;&#2350;&#2375;&#2342;&#2366;&#2352;&#2368; &#2344;&#2367;&#2349;&#2366;&#2340;&#2368; &#2361;&#2376;&#2404;<br><br>
+                            &#2346;&#2352; &#2309;&#2348; &#2360;&#2350;&#2351; &#2351;&#2361; &#2325;&#2361;&#2340;&#2366; &#2361;&#2376;,<br>
+                            &#2348;&#2361; &#2309;&#2346;&#2344;&#2368; &#2346;&#2361;&#2330;&#2366;&#2344; &#2348;&#2344;&#2366;&#2319;&#2404;<br>
+                            &#2342;&#2369;&#2344;&#2367;&#2351;&#2366; &#2325;&#2375; &#2360;&#2366;&#2341;-&#2360;&#2366;&#2341; &#2309;&#2348;,<br>
+                            &#2326;&#2369;&#2342; &#2325;&#2375; &#2354;&#2367;&#2319; &#2349;&#2368; &#2332;&#2368;&#2344;&#2366; &#2360;&#2368;&#2326; &#2332;&#2366;&#2319;&#2404;
+                        </div>
+                    </div>
+                    <p class="card-author">&#8212; Priya Rani, Supervisory Staff, RTPS</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <div class="card-title" style="font-family:'Playfair Display',serif;">'&#2352;&#2306;&#2327;-&#2319;-&#2313;&#2354;&#2381;&#2347;&#2364;&#2340;: &#2346;&#2376;&#2327;&#2366;&#2350;-&#2319;-&#2361;&#2379;&#2354;&#2368;'</div>
+                    <div class="poem-card" style="margin:0; background:transparent; border:none; box-shadow:none; padding:16px 0;">
+                        <div class="hindi">
+                            &#2309;&#2346;&#2344;&#2375; &#2342;&#2366;&#2350;&#2344; &#2350;&#2375;&#2306; &#2354;&#2367;&#2319; &#2352;&#2306;&#2327;-&#2319;-&#2347;&#2367;&#2340;&#2352;&#2340; &#2361;&#2379;&#2354;&#2368; &#2310;&#2312;,<br>
+                            &#2360;&#2369;&#2326;-&#2319;-&#2313;&#2350;&#2381;&#2350;&#2368;&#2342; &#2348;&#2344; &#2325;&#2352; &#2332;&#2379; &#2354;&#2361;&#2352;&#2366;&#2312; &#2361;&#2379;&#2354;&#2368; &#2310;&#2312;&#2404;<br><br>
+                            &#2352;&#2370;&#2361; &#2325;&#2379; &#2331;&#2370; &#2325;&#2375; &#2350;&#2361;&#2348;&#2381;&#2348;&#2340; &#2325;&#2368; &#2360;&#2342;&#2366; &#2332;&#2348; &#2331;&#2366;&#2312;,<br>
+                            &#2344;&#2347;&#2352;&#2340;&#2379;&#2306; &#2325;&#2368; &#2361;&#2352; &#2319;&#2325; &#2342;&#2368;&#2357;&#2366;&#2352; &#2327;&#2367;&#2352;&#2366;&#2312; &#2361;&#2379;&#2354;&#2368; &#2310;&#2312;&#2404;<br><br>
+                            &#2352;&#2306;&#2327; &#2320;&#2360;&#2366; &#2341;&#2366; &#2325;&#2367; &#2312;&#2306;&#2342; &#2325;&#2379; &#2311;&#2306;&#2360; &#2360;&#2375; &#2350;&#2367;&#2354;&#2366;&#2312;,<br>
+                            &#2342;&#2370;&#2352;&#2367;&#2351;&#2379;&#2306; &#2325;&#2368; &#2360;&#2349;&#2368; &#2332;&#2306;&#2332;&#2368;&#2352; &#2325;&#2335;&#2366;&#2312; &#2361;&#2379;&#2354;&#2368; &#2310;&#2312;&#2404;
+                        </div>
+                    </div>
+                    <p class="card-author">&#8212; '&#2358;&#2366;&#2325;&#2367;&#2352;' &#2311;&#2360;&#2381;&#2350;&#2312;&#2354; &#2350;&#2367;&#2351;&#2366;, DBCS DPSTPS, Durgapur</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TRAINING -->
+<section class="section" id="training">
+    <div class="section-inner fade-in">
+        <span class="section-badge">Training &amp; Awareness</span>
+        <h2 class="section-title">Building <span>Knowledge</span>, Strengthening Ethics</h2>
+
+        <div class="feature">
+            <div class="feature-text">
+                <h3>ISO ABMS Implementation Across Stations</h3>
+                <p>In a highly coordinated effort to roll out the ISO Anti-Bribery Management System (ABMS), DVC successfully hosted a series of impactful awareness sessions across multiple stations, reinforcing the organization's unwavering commitment to ethical practices, compliance, and corruption prevention.</p>
+                <p style="margin-top:12px;">The sessions were delivered by Shri Parasnath Thakur, Dy. General Manager (C&amp;I) &amp; Shri Koushik Dey, Sr. Manager from Vigilance, HQ, Kolkata.</p>
+            </div>
+            <div class="feature-img">
+                <div class="img-grid cols-2">
+                    <img src="images/img_03.png" alt="ABMS Training 1">
+                    <img src="images/img_04.png" alt="ABMS Training 2">
+                </div>
+                <div class="img-single" style="margin-top:16px;"><img src="images/img_05.jpg" alt="ABMS Training 3"></div>
+            </div>
+        </div>
+
+        <div class="feature reverse">
+            <div class="feature-text">
+                <h3>&#2352;&#2366;&#2332;&#2349;&#2366;&#2359;&#2366; &#2325;&#2379; &#2348;&#2338;&#2364;&#2366;&#2357;&#2366;: Hindi Workshop at DPSTPS</h3>
+                <p>A two-day Rajbhasha Hindi Workshop was organized at DBCS, DPSTPS, Andal on March 30-31, 2026 for 28 officers, conducted under the aegis of the Rajbhasha Implementation Sub-Committee by the Hindi Department.</p>
+            </div>
+            <div class="feature-img">
+                <div class="img-single"><img src="images/img_06.jpg" alt="Hindi Workshop"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CELEBRATIONS -->
+<section class="section" id="celebrations">
+    <div class="section-inner fade-in">
+        <span class="section-badge">Celebrations</span>
+        <h2 class="section-title">Milestones &amp; <span>Achievements</span></h2>
+
+        <!-- RTPS Raising Day -->
+        <div class="feature">
+            <div class="feature-text">
+                <h3>RTPS Marks its 11th Raising Day</h3>
+                <p>On March 31st, 2026, the 11th Raising Day of DVC RTPS was celebrated with immense enthusiasm in the Technical Building's conference room. The memorable event marked a significant milestone in the station's journey, serving as a platform to highlight past achievements and reaffirm the team's continued commitment to excellence.</p>
+            </div>
+            <div class="feature-img">
+                <div class="img-grid cols-2">
+                    <img src="images/img_07.png" alt="RTPS Raising Day 1">
+                    <img src="images/img_08.png" alt="RTPS Raising Day 2">
+                </div>
+            </div>
+        </div>
+
+        <!-- Safety Month -->
+        <div style="margin-bottom:48px;" class="fade-in">
+            <h3 style="font-family:'Playfair Display',serif; font-size:24px; font-weight:700; color:var(--text-dark); margin-bottom:24px; position:relative; padding-bottom:12px;">Safety Month Highlights<span style="position:absolute;bottom:0;left:0;width:50px;height:3px;background:linear-gradient(90deg,var(--accent),var(--primary));border-radius:3px;"></span></h3>
+            <div class="card-grid">
+                <div class="card"><div class="card-body">
+                    <div class="card-title">55th National Safety Day</div>
+                    <p class="card-text">Observed at DSTPS in the presence of the Head of Plant (HOP). Employees took a pledge to uphold best safety practices, with a renewed commitment towards a zero-harm environment.</p>
+                </div></div>
+                <div class="card"><div class="card-body">
+                    <div class="card-title">Road Safety Rally</div>
+                    <p class="card-text">Organized on 16.03.2026 at DSTPS, along with a safety pledge and awareness activities for drivers and bike riders, promoting responsible and safe driving practices.</p>
+                </div></div>
+                <div class="card"><div class="card-body">
+                    <div class="card-title">Emergency Preparedness Training</div>
+                    <p class="card-text">Conducted on 05.03.2026 as part of National Safety Month, covering first aid, protocols, and workplace health practices.</p>
+                </div></div>
+            </div>
+            <div class="img-grid cols-3" style="margin-top:24px;">
+                <img src="images/img_09.png" alt="Safety 1">
+                <img src="images/img_10.jpg" alt="Safety 2">
+                <img src="images/img_11.png" alt="Safety 3">
+            </div>
+        </div>
+
+        <!-- Sports -->
+        <div class="feature reverse fade-in">
+            <div class="feature-text">
+                <h3>42nd All Valley Badminton Tournament</h3>
+                <p>The courts at Maithon were ablaze with competitive spirit from March 18th to 20th as shuttlers gathered for the 42nd All Valley Badminton Tournament. This year's competition featured incredible displays of agility, teamwork, and sportsmanship.</p>
+            </div>
+            <div class="feature-img">
+                <div class="img-single"><img src="images/img_12.png" alt="Badminton Tournament"></div>
+                <div class="img-grid cols-2" style="margin-top:16px;">
+                    <img src="images/img_13.png" alt="Badminton 2">
+                    <img src="images/img_14.png" alt="Badminton 3">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CSR -->
+<section class="section" id="csr">
+    <div class="section-inner fade-in">
+        <span class="section-badge">CSR &amp; Community Impact</span>
+        <h2 class="section-title">Making a <span>Difference</span></h2>
+
+        <div class="card-grid">
+            <div class="card">
+                <div class="img-grid" style="margin:0;"><img src="images/img_15.jpg" alt="School bags" style="border-radius: var(--radius) var(--radius) 0 0; height:220px;"></div>
+                <div class="card-body">
+                    <div class="card-title">Empowering Young Minds</div>
+                    <p class="card-text">DVC Tubed Coal Mines distributed ~100 school bags to underprivileged students at Primary School, Karmahi, encouraging regular school attendance and creating a better learning environment.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="img-grid" style="margin:0;"><img src="images/img_17.jpg" alt="Health camp" style="border-radius: var(--radius) var(--radius) 0 0; height:220px;"></div>
+                <div class="card-body">
+                    <div class="card-title">Health &amp; Hygiene Awareness</div>
+                    <p class="card-text">CSR Department at DVC Maithon spearheaded health awareness camps across local schools, educating on diarrhea prevention and promoting menstrual health and hygiene practices.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="img-grid" style="margin:0;"><img src="images/img_18.jpg" alt="Mushroom farming" style="border-radius: var(--radius) var(--radius) 0 0; height:220px;"></div>
+                <div class="card-body">
+                    <div class="card-title">Women Empowered Through Mushroom Farming</div>
+                    <p class="card-text">On March 28, 2026, DVC MTPS CSR organized a mushroom cultivation training for Women's Self-Help Groups in Ranipur village, providing sustainable livelihood opportunities.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="img-grid" style="margin:0;"><img src="images/img_19.jpg" alt="Health checkup" style="border-radius: var(--radius) var(--radius) 0 0; height:220px;"></div>
+                <div class="card-body">
+                    <div class="card-title">Maternal &amp; Child Health Initiative</div>
+                    <p class="card-text">DVC Konar organized a Health Check-up Camp examining 276 beneficiaries, including 50 pregnant women. Participants received free nutritional supplements.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="img-grid" style="margin:0;"><img src="images/img_21.jpg" alt="VDAC" style="border-radius: var(--radius) var(--radius) 0 0; height:220px;"></div>
+                <div class="card-body">
+                    <div class="card-title">Collaborative Planning: BTPS</div>
+                    <p class="card-text">The DVC CSR team at BTPS convened a Village Development Advisory Committee meeting, reviewing ongoing initiatives and strategizing proposed development works for FY 2026-27.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="img-grid" style="margin:0;"><img src="images/img_23.jpg" alt="Athletic support" style="border-radius: var(--radius) var(--radius) 0 0; height:220px;"></div>
+                <div class="card-body">
+                    <div class="card-title">Supporting Local Athletic Champions</div>
+                    <p class="card-text">DVC provided Olympic-grade equipment and support to local athletic talent, nurturing sporting excellence at the grassroots level.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="img-grid cols-3" style="margin-top:32px;">
+            <img src="images/img_16.jpg" alt="CSR activities">
+            <img src="images/img_20.jpg" alt="CSR activities">
+            <img src="images/img_22.jpg" alt="CSR activities">
+        </div>
+        <div class="img-grid cols-3">
+            <img src="images/img_24.jpg" alt="CSR activities">
+            <img src="images/img_25.jpg" alt="CSR activities">
+            <img src="images/img_26.jpg" alt="CSR activities">
+        </div>
+    </div>
+</section>
+
+<!-- WOMEN'S DAY -->
+<section class="section" id="womens-day">
+    <div class="section-inner fade-in">
+        <span class="section-badge">International Women's Day</span>
+        <h2 class="section-title">Celebrating <span>Her</span> Power</h2>
+
+        <div class="feature">
+            <div class="feature-text">
+                <h3>Maithon Unit Celebration</h3>
+                <p>The International Women's Day celebration at Maithon Unit was graced by two lady IPS officers, one IAS officer, and one JAS officer. The celebration provided a significant platform to recognize the contributions of women and reinforce the importance of creating an inclusive and supportive work environment.</p>
+            </div>
+            <div class="feature-img">
+                <div class="img-grid cols-2">
+                    <img src="images/img_27.png" alt="Maithon Women's Day 1">
+                    <img src="images/img_28.png" alt="Maithon Women's Day 2">
+                </div>
+            </div>
+        </div>
+
+        <div class="feature reverse fade-in">
+            <div class="feature-text">
+                <h3>MTPS Marks International Women's Day</h3>
+                <p>On March 9th, 2026, MTPS celebrated with great enthusiasm. Attended by HOP Sir, Vijaya Nand Sharma, and O&amp;M Head, Santra Sir. The program featured traditional guest welcome, lamp lighting, cultural activities, and inspiring speeches by women employees.</p>
+            </div>
+            <div class="feature-img">
+                <div class="img-grid cols-2">
+                    <img src="images/img_29.png" alt="MTPS Women's Day 1">
+                    <img src="images/img_30.png" alt="MTPS Women's Day 2">
+                </div>
+            </div>
+        </div>
+
+        <div class="feature fade-in">
+            <div class="feature-text">
+                <h3>RTPS: Prioritizing Health &amp; Empowerment</h3>
+                <p>RTPS celebrated with active participation from DVC women employees, teachers from Narayana School, and CISF women personnel.</p>
+                <p style="margin-top:12px;"><strong>Dr. Debjani Dutta</strong> (NIT Durgapur) spoke on nutrients for female health. <strong>Dr. Ameed Condutan</strong> presented "Self Care is Not Selfish." <strong>Dr. Namrata Parida</strong> delivered an impactful talk on preventing breast and cervical cancer.</p>
+            </div>
+            <div class="feature-img">
+                <div class="img-grid cols-2">
+                    <img src="images/img_31.png" alt="RTPS Women's Day">
+                    <img src="images/img_32.png" alt="RTPS Women's Day">
+                </div>
+            </div>
+        </div>
+
+        <div class="img-grid cols-3 fade-in">
+            <img src="images/img_33.png" alt="Women's Day celebrations">
+            <img src="images/img_34.png" alt="Women's Day celebrations">
+            <img src="images/img_35.png" alt="Women's Day celebrations">
+        </div>
+
+        <div class="feature fade-in" style="margin-top:48px;">
+            <div class="feature-text">
+                <h3>DSTPS Women's Day Celebration</h3>
+                <p>DSTPS organized a comprehensive program inaugurated by HOP and senior officials. The event featured a POSH Act briefing by the co-founder of SAHAS NGO, sessions on Women's Health and Nutrition by a doctor and dietician, and concluded with a vibrant cultural program.</p>
+            </div>
+            <div class="feature-img">
+                <div class="img-single"><img src="images/img_36.png" alt="DSTPS Women's Day"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HEALTH CORNER -->
+<section class="section" id="health">
+    <div class="section-inner fade-in">
+        <span class="section-badge">Health Corner</span>
+        <h2 class="section-title">Your <span>Wellness</span> Matters</h2>
+        <div class="feature">
+            <div class="feature-text">
+                <h3>Minimum Sunlight Exposure Needed</h3>
+                <p>Proper sun exposure is essential for maintaining Vitamin D levels, supporting bone health, and enhancing mood through serotonin production. However, it's important to balance exposure to maximize benefits while protecting against UV-related risks.</p>
+            </div>
+            <div class="feature-img">
+                <div class="img-single"><img src="images/img_37.png" alt="Sunlight exposure guide"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- QUIZ -->
+<section class="quiz-section" id="quiz">
+    <div class="quiz-inner fade-in">
+        <div class="quiz-header">
+            <span class="section-badge" style="color:var(--gold); background:rgba(244,197,66,0.15);">Quiz Time</span>
+            <h2>Women's Empowerment &amp; Leadership Quiz</h2>
+        </div>
+        <div class="quiz-grid">
+            <div class="quiz-q"><strong>1. Which government initiative continues to support women empowerment and skill development in India?</strong></div>
+            <div class="quiz-q"><strong>2. Which ministry in India primarily handles women-related welfare policies?</strong></div>
+            <div class="quiz-q"><strong>3. What is the minimum paid maternity leave mandated under Indian law?</strong></div>
+            <div class="quiz-q"><strong>4. Which initiative promotes women entrepreneurship in India?</strong></div>
+            <div class="quiz-q"><strong>5. Who is the first female armless archer to win gold at the World Para-Archery Championship?</strong></div>
+            <div class="quiz-q"><strong>6. Which Indian organization works specifically for rural women self-employment?</strong></div>
+            <div class="quiz-q"><strong>7. Which landmark constitutional amendment ensures 33% reservation for women in the Lok Sabha and State Legislative Assemblies?</strong></div>
+            <div class="quiz-q"><strong>8. In early 2026, which Indian Army officer became the first woman to lead an Indian Army contingent in a UN peacekeeping mission abroad?</strong></div>
+            <div class="quiz-q"><strong>9. Under whose captaincy did the Indian women's cricket team win its maiden ICC Women's World Cup title in November 2025?</strong></div>
+            <div class="quiz-q"><strong>10. Which Indian-origin leader continues to lead global luxury brand Chanel as its Global CEO in 2026?</strong></div>
+        </div>
+
+        <div class="quiz-note">
+            <strong>Quiz Rule:</strong> Please rely on your own knowledge &mdash; no Google search or AI tools while answering. Let's keep the challenge fun and fair!
+        </div>
+
+        <div class="quiz-contact">
+            Send your answers to <a href="mailto:dvchnewsletter@gmail.com">dvchnewsletter@gmail.com</a> at the earliest.<br>
+            Winners will be decided on correct answers and fastest response. Include your <strong>name, designation, department, place of posting, and photograph</strong>.
+        </div>
+
+        <div class="img-grid cols-3" style="margin-top:32px;">
+            <img src="images/img_38.jpg" alt="Quiz images" style="border-radius: var(--radius);">
+            <img src="images/img_39.jpg" alt="Quiz images" style="border-radius: var(--radius);">
+            <img src="images/img_40.jpg" alt="Quiz images" style="border-radius: var(--radius);">
+        </div>
+
+        <div class="winners">
+            <h3>Winners of Last Business Quiz</h3>
+            <div class="winner-cards">
+                <div class="winner-card">
+                    <div class="name">Subrata Chowdhury</div>
+                    <div class="role">Deputy Manager(M), Operation, RTPS</div>
+                </div>
+                <div class="winner-card">
+                    <div class="name">Dr Vikas Kumar</div>
+                    <div class="role">Sr Manager (HS), Medical, RTPS</div>
+                </div>
+                <div class="winner-card">
+                    <div class="name">Vishal Yadav</div>
+                    <div class="role">Sr. Manager (E), ALDC, Kolkata</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA / NOTE -->
+<section class="cta-section">
+    <div class="cta-inner fade-in">
+        <h2>A Note from the Newsletter Team</h2>
+        <div class="cta-box">
+            <p style="font-style:italic; color:var(--accent);"><strong>We hope you enjoy going through this edition as much as we enjoyed creating it for you!</strong></p>
+            <p>Our team is committed to bringing you meaningful and engaging content, and we truly value your thoughts, ideas, and creativity &mdash; so keep them coming!</p>
+
+            <div class="contrib-list">
+                <p style="margin:0 0 8px 0;"><strong>Be a Part of MY DVC - MY VOICE</strong></p>
+                <p style="margin:0 0 8px 0; font-size:14px;">All DVC employees are invited to contribute in <strong>English or Hindi</strong>.</p>
+                <ul>
+                    <li>Articles: Up to 250 words in Word format</li>
+                    <li>Selected entries will be featured with the contributor's photograph</li>
+                    <li>Include your name, designation, department, and place of posting</li>
+                    <li>Entries are shortlisted by the Editorial Team</li>
+                </ul>
+            </div>
+
+            <p><strong>We Value Your Feedback</strong> &mdash; Send contributions and feedback by the <strong>22nd of every month</strong> to:</p>
+            <p style="text-align:center;"><a href="mailto:dvchnewsletter@gmail.com" style="color:var(--accent); font-weight:bold; font-size:18px;">dvchnewsletter@gmail.com</a></p>
+
+            <p style="text-align:center; margin-top:20px; font-size:13px; color:var(--text-muted);">
+                <strong>Behind the Scenes:</strong> Apurva Raj Singh, Bhartendu Lukshal, Buddhagaya Bharat Sorode, Monalisa, Mohd Umair Rashid, Payal Bohra, Priya Yadav, Rakhi Kumari &amp; Sudhanshu Ranjan
+            </p>
+
+            <div class="img-single" style="margin-top:24px;"><img src="images/img_41.png" alt="Newsletter team"></div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-brand">MY DVC - MY VOICE</div>
+    <div class="footer-sub">HR Newsletter &bull; Damodar Valley Corporation</div>
+    <div class="footer-links">
+        <a href="#hr-insight">HR Insight</a>
+        <a href="#employee-corner">Employee Corner</a>
+        <a href="#training">Training</a>
+        <a href="#celebrations">Celebrations</a>
+        <a href="#womens-day">Women's Day</a>
+        <a href="#csr">CSR</a>
+        <a href="#health">Health</a>
+        <a href="#quiz">Quiz</a>
+    </div>
+    <div class="footer-disclaimer">
+        This publication is the intellectual property of Damodar Valley Corporation. &copy; 2026
+    </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+
+<script>
+(function() {
+    const nav = document.getElementById('nav');
+    const progressBar = document.getElementById('progressBar');
+    const scrollTopBtn = document.getElementById('scrollTop');
+    const hero = document.getElementById('hero');
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    const sections = document.querySelectorAll('section[id]');
+    const links = nav.querySelectorAll('.nav-links a');
+
+    // Hamburger
+    hamburger.addEventListener('click', function() {
+        navLinks.classList.toggle('open');
+    });
+    // Close menu on link click
+    navLinks.querySelectorAll('a').forEach(function(a) {
+        a.addEventListener('click', function() { navLinks.classList.remove('open'); });
+    });
+
+    // Fade-in observer
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.fade-in').forEach(function(el) { observer.observe(el); });
+
+    // Scroll handler
+    window.addEventListener('scroll', function() {
+        var y = window.scrollY;
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        progressBar.style.width = (y / docH * 100) + '%';
+
+        // Nav visibility
+        if (hero && y > hero.offsetHeight - 100) {
+            nav.classList.add('visible');
+        } else {
+            nav.classList.remove('visible');
+        }
+
+        // Scroll to top button
+        scrollTopBtn.classList.toggle('visible', y > 600);
+
+        // Active nav link
+        var current = '';
+        sections.forEach(function(sec) {
+            if (y >= sec.offsetTop - 120) current = sec.id;
+        });
+        links.forEach(function(link) {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+        });
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+        a.addEventListener('click', function(e) {
+            e.preventDefault();
+            var target = document.querySelector(this.getAttribute('href'));
+            if (target) window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+        });
+    });
+})();
+</script>
+</body>
+</html>
